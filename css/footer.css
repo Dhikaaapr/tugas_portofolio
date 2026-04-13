@@ -1,7 +1,3 @@
-/* ============================================================
-   FOOTER.CSS - Footer Section Styles
-   ============================================================ */
-
 .site-footer {
   position: relative;
   padding: 80px 0 48px;
@@ -10,7 +6,6 @@
   border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* Background & Overlays */
 .footer-bg {
   position: absolute;
   inset: 0;
@@ -34,7 +29,6 @@
   z-index: 1;
 }
 
-/* Content Layout */
 .footer-content {
   position: relative;
   z-index: 10;
@@ -63,7 +57,6 @@
   }
 }
 
-/* Brand & Typography */
 .footer-brand {
   text-align: center;
 }
@@ -103,7 +96,6 @@
   margin-top: 4px;
 }
 
-/* Social Links */
 .footer-socials {
   display: flex;
   gap: 12px;
@@ -131,7 +123,6 @@
   height: 20px;
 }
 
-/* Back To Top Button */
 .back-to-top {
   display: none;
   align-items: center;

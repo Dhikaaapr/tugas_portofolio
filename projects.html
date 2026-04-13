@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects | Andhika Presha Saputra</title>
+  <meta name="description" content="Featured projects built by Andhika Presha Saputra using Flutter, Laravel, Firebase and more."/>
+  <meta name="author" content="Andhika Presha Saputra"/>
+  <meta name="theme-color" content="#07070d"/>
+
+  <link rel="icon" type="image/png" href="assets/profile/foto-andhika-porto.jpg"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/projects.css"/>
+  <link rel="stylesheet" href="css/footer.css"/>
+
+  <style>
+    .projects-page-intro {
+      padding-top: calc(var(--nav-height) + 40px);
+    }
+  </style>
+</head>
+<body>
+
+<input type="checkbox" id="menu-toggle" class="mobile-toggle-checkbox" aria-hidden="true"/>
+
+<header>
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo gradient-text">&lt;Andhika /&gt;</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-socials">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact.dhikaa@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/andhika-presha-saputra-23b0232b0/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/Dhikaaapr" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+      <label for="menu-toggle" class="mobile-toggle" aria-label="Menu"></label>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobMenu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="skills.html">Skills</a>
+  <a href="projects.html">Projects</a>
+  <a href="experience.html">Experience</a>
+  <a href="education.html">Education</a>
+  <a href="contact.html">Contact</a>
+  <div class="mobile-socials">
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact.dhikaa@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+    <a href="https://www.linkedin.com/in/andhika-presha-saputra-23b0232b0/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://github.com/Dhikaaapr" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="https://www.instagram.com/dhikprs" target="_blank"><i class="fab fa-instagram"></i></a>
+  </div>
+</div>
+
+<main>
+  <section id="projects">
+    <div class="bg-glow" style="top:50%;left:-160px;width:384px;height:384px;background:rgba(168,85,247,.15)"></div>
+    <div class="bg-glow" style="bottom:0;right:0;width:500px;height:500px;background:rgba(99,102,241,.1)"></div>
+
+    <div class="container section-intro">
+      <div class="projects-header">
+        <div>
+          <span class="section-label">Projects</span>
+          <h1 class="section-title">Featured <span class="gradient-text">Works</span></h1>
+          <p class="section-subtitle">Some things I've built with love, expertise, and a pinch of magical ingredients.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-scroll section-intro" id="projScroll">
+      <a href="#modal-taskhub" class="project-card" style="background:linear-gradient(135deg,#FF512F,#DD2476)">
+        <div class="phone-frame"><div class="phone-inner"><video src="assets/projects/aplikasi_taskhub.mp4" autoplay muted loop playsinline></video></div></div>
+        <div class="card-overlay"></div>
+        <div class="card-hover-overlay" style="background:linear-gradient(to top,#FF512Fee,transparent 60%)"></div>
+        <span class="mobile-badge">📱 Mobile App</span>
+        <div class="card-content">
+          <h3>TaskHub</h3>
+          <p class="card-desc">Aplikasi manajemen tugas real-time yang dibangun dengan Flutter dan Firebase.</p>
+          <div class="tech-tags"><span>Flutter</span><span>Firebase</span></div>
+          <div class="watch-text"><i class="fas fa-play"></i> Click to watch video</div>
+        </div>
+      </a>
+
+      <a href="#modal-userapp" class="project-card" style="background:linear-gradient(135deg,#134E5E,#71B280)">
+        <div class="phone-frame"><div class="phone-inner"><video src="assets/projects/aplikasi_user.mp4" autoplay muted loop playsinline></video></div></div>
+        <div class="card-overlay"></div>
+        <div class="card-hover-overlay" style="background:linear-gradient(to top,#134E5Eee,transparent 60%)"></div>
+        <span class="mobile-badge">📱 Mobile App</span>
+        <div class="card-content">
+          <h3>Mentalist - User App</h3>
+          <p class="card-desc">Aplikasi mobile untuk pengguna mencari konselor dan tes kesehatan mental.</p>
+          <div class="tech-tags"><span>Flutter</span><span>Laravel</span><span>MySQL</span><span>Supabase</span></div>
+          <div class="watch-text"><i class="fas fa-play"></i> Click to watch video</div>
+        </div>
+      </a>
+
+      <a href="#modal-counselorapp" class="project-card" style="background:linear-gradient(135deg,#5D26C1,#a17fe0)">
+        <div class="phone-frame"><div class="phone-inner"><video src="assets/projects/aplikasi_counselor.mp4" autoplay muted loop playsinline></video></div></div>
+        <div class="card-overlay"></div>
+        <div class="card-hover-overlay" style="background:linear-gradient(to top,#5D26C1ee,transparent 60%)"></div>
+        <span class="mobile-badge">📱 Mobile App</span>
+        <div class="card-content">
+          <h3>Mentalist - Counselor App</h3>
+          <p class="card-desc">Aplikasi khusus konselor untuk mengelola sesi dan chat pasien.</p>
+          <div class="tech-tags"><span>Flutter</span><span>Laravel</span><span>MySQL</span><span>Supabase</span></div>
+          <div class="watch-text"><i class="fas fa-play"></i> Click to watch video</div>
+        </div>
+      </a>
+
+      <a href="#modal-adminapp" class="project-card" style="background:linear-gradient(135deg,#2C5364,#203A43)">
+        <div class="phone-frame"><div class="phone-inner"><video src="assets/projects/aplikasi%20admin.mp4" autoplay muted loop playsinline></video></div></div>
+        <div class="card-overlay"></div>
+        <div class="card-hover-overlay" style="background:linear-gradient(to top,#2C5364ee,transparent 60%)"></div>
+        <span class="mobile-badge">📱 Mobile App</span>
+        <div class="card-content">
+          <h3>Mentalist - Admin</h3>
+          <p class="card-desc">Aplikasi khusus admin untuk mengelola user, konselor, dan konten.</p>
+          <div class="tech-tags"><span>Flutter</span><span>Laravel</span><span>MySQL</span><span>Supabase</span></div>
+          <div class="watch-text"><i class="fas fa-play"></i> Click to watch video</div>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<div class="project-modal" id="modal-taskhub">
+  <a href="#projects" class="modal-close-overlay"></a>
+  <div class="modal-content-wrapper modal-mobile-view">
+    <a href="#projects" class="close-btn"><i class="fas fa-times"></i></a>
+    <div class="modal-phone-frame">
+      <div class="modal-phone-glow"></div><div class="modal-phone-inner"><div class="notch"></div><video src="assets/projects/aplikasi_taskhub.mp4" controls autoplay muted loop playsinline></video></div>
+    </div>
+    <div class="modal-info-card">
+      <h3>TaskHub</h3><div class="tags"><span>Flutter</span><span>Firebase</span></div>
+      <p>Aplikasi manajemen tugas real-time yang dibangun dengan Flutter dan Firebase. Memungkinkan pengguna untuk melacak, mengelola, dan berkolaborasi dalam berbagai tugas secara efisien.</p>
+      <a href="https://github.com/Dhikaaapr" target="_blank" class="visit-btn">Visit Repository <i class="fas fa-external-link-alt"></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="project-modal" id="modal-userapp">
+  <a href="#projects" class="modal-close-overlay"></a>
+  <div class="modal-content-wrapper modal-mobile-view">
+    <a href="#projects" class="close-btn"><i class="fas fa-times"></i></a>
+    <div class="modal-phone-frame">
+      <div class="modal-phone-glow"></div><div class="modal-phone-inner"><div class="notch"></div><video src="assets/projects/aplikasi_user.mp4" controls autoplay muted loop playsinline></video></div>
+    </div>
+    <div class="modal-info-card">
+      <h3>Mentalist - User App</h3><div class="tags"><span>Flutter</span><span>Laravel</span><span>MySQL</span><span>Supabase</span></div>
+      <p>Aplikasi mobile untuk pengguna mencari konselor dan tes kesehatan mental. Dilengkapi dengan fitur chat, booking, dan mood tracker.</p>
+      <a href="https://github.com/Dhikaaapr" target="_blank" class="visit-btn">Visit Repository <i class="fas fa-external-link-alt"></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="project-modal" id="modal-counselorapp">
+  <a href="#projects" class="modal-close-overlay"></a>
+  <div class="modal-content-wrapper modal-mobile-view">
+    <a href="#projects" class="close-btn"><i class="fas fa-times"></i></a>
+    <div class="modal-phone-frame">
+      <div class="modal-phone-glow"></div><div class="modal-phone-inner"><div class="notch"></div><video src="assets/projects/aplikasi_counselor.mp4" controls autoplay muted loop playsinline></video></div>
+    </div>
+    <div class="modal-info-card">
+      <h3>Mentalist - Counselor App</h3><div class="tags"><span>Flutter</span><span>Laravel</span><span>MySQL</span><span>Supabase</span></div>
+      <p>Aplikasi khusus konselor untuk mengelola sesi dan chat pasien. Dashboard lengkap untuk monitoring schedule dan riwayat konsultasi.</p>
+      <a href="https://github.com/Dhikaaapr" target="_blank" class="visit-btn">Visit Repository <i class="fas fa-external-link-alt"></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="project-modal" id="modal-adminapp">
+  <a href="#projects" class="modal-close-overlay"></a>
+  <div class="modal-content-wrapper modal-mobile-view">
+    <a href="#projects" class="close-btn"><i class="fas fa-times"></i></a>
+    <div class="modal-phone-frame">
+      <div class="modal-phone-glow"></div><div class="modal-phone-inner"><div class="notch"></div><video src="assets/projects/aplikasi%20admin.mp4" controls autoplay muted loop playsinline></video></div>
+    </div>
+    <div class="modal-info-card">
+      <h3>Mentalist - Admin</h3><div class="tags"><span>Flutter</span><span>Laravel</span><span>MySQL</span><span>Supabase</span></div>
+      <p>Aplikasi khusus admin untuk mengelola user, konselor, dan konten. Manajemen sistem yang terintegrasi penuh dalam genggaman.</p>
+      <a href="https://github.com/Dhikaaapr" target="_blank" class="visit-btn">Visit Repository <i class="fas fa-external-link-alt"></i></a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-bg"><div class="sky"></div></div>
+  <div class="footer-glow"></div>
+  <div class="footer-content">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo gradient-text">&lt;Andhika /&gt;</a>
+        <p class="made-with">Made with <span class="heart">❤</span> by Andhika Presha Saputra</p>
+        <p class="copyright">&copy; 2026 All rights reserved.</p>
+      </div>
+      <div class="footer-socials">
+        <a href="mailto:contact.dhikaa@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/andhika-presha-saputra-23b0232b0/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/Dhikaaapr" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.instagram.com/dhikprs" target="_blank"><i class="fab fa-instagram"></i></a>
+      </div>
+      <a href="#projects" class="back-to-top" style="text-decoration:none">
+        Back to top <i class="fas fa-arrow-up"></i>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

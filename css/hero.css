@@ -1,8 +1,3 @@
-/* ============================================================
-   HERO.CSS - Hero Section Styles
-   ============================================================ */
-
-/* ----- Hero Section Layout ----- */
 #home {
   min-height: 100vh;
   display: flex;
@@ -10,7 +5,6 @@
   padding-top: var(--nav-height);
 }
 
-/* ----- Animated Background ----- */
 .hero-background {
   position: absolute;
   inset: 0;
@@ -69,7 +63,6 @@
   background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
 }
 
-/* ----- Hero Content Grid ----- */
 .hero-content {
   display: grid;
   gap: 32px;
@@ -82,7 +75,6 @@
   .hero-content { grid-template-columns: 1fr 1fr; }
 }
 
-/* ----- Hero Text ----- */
 .hero-text {
   order: 2;
   text-align: center;
@@ -96,7 +88,6 @@
   }
 }
 
-/* Available Badge */
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -137,7 +128,6 @@
   background: var(--violet-500);
 }
 
-/* Hero Name */
 .hero-name {
   font-size: clamp(2.5rem, 7vw, 5rem);
   font-weight: 800;
@@ -173,7 +163,6 @@
   animation: fadeIn 1s ease 1.2s both;
 }
 
-/* Typed Text (CSS Only) */
 .hero-typed {
   font-size: clamp(1.1rem, 3vw, 1.75rem);
   font-weight: 500;
@@ -186,7 +175,6 @@
 
 .hero-typed .prefix { color: var(--text-muted); margin-right: 8px;}
 
-/* CSS Typing Effect */
 .hero-typed .typed-text { 
   color: rgba(167, 139, 250, 0.9);
   overflow: hidden;
@@ -199,7 +187,7 @@
 
 @keyframes typing {
   0%, 10% { width: 0; }
-  45%, 55% { width: 21ch; } /* "A Fullstack Developer" is 21 chars */
+  45%, 55% { width: 21ch; }
   90%, 100% { width: 0; }
 }
 
@@ -208,7 +196,6 @@
   50% { border-color: var(--violet-400); }
 }
 
-/* Hero Description */
 .hero-description {
   color: var(--text-secondary);
   font-size: clamp(0.95rem, 2vw, 1.2rem);
@@ -225,7 +212,6 @@
   .hero-description { margin: 0 auto 40px; }
 }
 
-/* Hero Buttons */
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -238,7 +224,6 @@
   .hero-buttons { justify-content: flex-start; }
 }
 
-/* Hero Social Links */
 .hero-socials {
   display: none;
   align-items: center;
@@ -269,7 +254,6 @@
   transform: translateY(-4px);
 }
 
-/* ----- Hero Profile Image ----- */
 .hero-image-wrapper {
   order: 1;
   display: flex;
@@ -342,7 +326,6 @@
   object-fit: cover;
 }
 
-/* Floating Badges */
 .floating-badge {
   position: absolute;
   padding: 10px 16px;
@@ -377,7 +360,6 @@
 .floating-badge .small-label { font-size: 0.625rem; color: var(--text-secondary); margin-top: 2px; }
 @media (min-width: 640px) { .floating-badge .small-label { font-size: 0.75rem; } }
 
-/* Scroll Indicator */
 .scroll-indicator {
   position: absolute;
   bottom: 32px;

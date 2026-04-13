@@ -1,8 +1,3 @@
-/* ============================================================
-   CONTACT.CSS - Contact Section Styles
-   ============================================================ */
-
-/* ----- Main Contact Card ----- */
 .contact-card {
   position: relative;
   background: rgba(17, 24, 39, 0.8);
@@ -22,7 +17,6 @@
   .contact-grid { grid-template-columns: 5fr 7fr; }
 }
 
-/* ----- Contact Info Left Panel ----- */
 .contact-info {
   position: relative;
   padding: 40px;
@@ -37,7 +31,6 @@
   .contact-info { padding: 48px; }
 }
 
-/* Background Decorations */
 .contact-info .deco-circle-1 {
   position: absolute;
   top: -40px;
@@ -60,7 +53,6 @@
   filter: blur(30px);
 }
 
-/* Info Content */
 .contact-info .info-top {
   position: relative;
   z-index: 1;
@@ -105,7 +97,6 @@
   gap: 32px;
 }
 
-/* Email Card Link */
 .email-link {
   display: flex;
   align-items: center;
@@ -151,7 +142,6 @@
   color: rgba(196, 167, 255, 1);
 }
 
-/* Socials Link */
 .contact-socials .soc-label {
   font-size: 0.875rem;
   color: var(--text-secondary);
@@ -183,7 +173,6 @@
 
 .contact-socials a svg { width: 20px; height: 20px; }
 
-/* ----- Contact Form Right Panel ----- */
 .contact-form-panel {
   background: rgba(17, 24, 39, 0.5);
   padding: 40px;

@@ -1,8 +1,3 @@
-/* ============================================================
-   EXPERIENCE.CSS - Experience Section Styles
-   ============================================================ */
-
-/* ----- Timeline Structure ----- */
 .timeline {
   position: relative;
 }
@@ -41,7 +36,6 @@
   .timeline-item.reverse { flex-direction: row-reverse; }
 }
 
-/* ----- Timeline Dots ----- */
 .timeline-dot {
   position: absolute;
   left: 32px;
@@ -74,7 +68,6 @@
   opacity: 0.2;
 }
 
-/* ----- Timeline Card Layout ----- */
 .timeline-card {
   flex: 1;
   margin-left: 64px;
@@ -95,7 +88,6 @@
   .timeline-spacer { display: block; }
 }
 
-/* ----- Experience Card UI ----- */
 .exp-card {
   position: relative;
   background: rgba(17, 24, 39, 0.8);
