@@ -1,0 +1,253 @@
+/* ============================================================
+   EXPERIENCE.CSS - Experience Section Styles
+   ============================================================ */
+
+/* ----- Timeline Structure ----- */
+.timeline {
+  position: relative;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 32px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(139, 92, 246, 0.5), rgba(168, 85, 247, 0.5), rgba(99, 102, 241, 0.5));
+}
+
+@media (min-width: 768px) {
+  .timeline-line {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.timeline-items {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .timeline-item { flex-direction: row; }
+  .timeline-item.reverse { flex-direction: row-reverse; }
+}
+
+/* ----- Timeline Dots ----- */
+.timeline-dot {
+  position: absolute;
+  left: 32px;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .timeline-dot { left: 50%; }
+}
+
+.timeline-dot .dot-inner {
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(135deg, var(--violet-500), var(--indigo-500));
+  border-radius: 50%;
+  border: 4px solid var(--bg-primary);
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+  position: relative;
+}
+
+.timeline-dot .dot-ping {
+  position: absolute;
+  inset: 0;
+  background: var(--violet-500);
+  border-radius: 50%;
+  animation: ping 2s infinite;
+  opacity: 0.2;
+}
+
+/* ----- Timeline Card Layout ----- */
+.timeline-card {
+  flex: 1;
+  margin-left: 64px;
+}
+
+@media (min-width: 768px) {
+  .timeline-card { margin-left: 0; }
+  .timeline-item .timeline-card { padding-right: 64px; }
+  .timeline-item.reverse .timeline-card { padding-left: 64px; }
+}
+
+.timeline-spacer {
+  display: none;
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .timeline-spacer { display: block; }
+}
+
+/* ----- Experience Card UI ----- */
+.exp-card {
+  position: relative;
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  border: 1px solid rgba(31, 41, 55, 0.5);
+  padding: 32px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.exp-card:hover {
+  border-color: rgba(139, 92, 246, 0.3);
+  transform: translateY(-5px);
+}
+
+.exp-card .card-glow {
+  position: absolute;
+  inset: -4px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(168, 85, 247, 0.2), rgba(99, 102, 241, 0.2));
+  border-radius: 28px;
+  filter: blur(20px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.exp-card:hover .card-glow {
+  opacity: 1;
+}
+
+.exp-card .card-bg-deco {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 128px;
+  height: 128px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), transparent);
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+}
+
+.exp-card .exp-icon {
+  display: inline-flex;
+  padding: 12px;
+  background: rgba(139, 92, 246, 0.1);
+  border-radius: 16px;
+  margin-bottom: 20px;
+  font-size: 1.75rem;
+  color: var(--violet-400);
+  position: relative;
+  z-index: 1;
+}
+
+.exp-card .exp-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 640px) {
+  .exp-card .exp-header {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+.exp-card .exp-header h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.exp-card .exp-header .role {
+  color: var(--violet-400);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.exp-card .period-badge {
+  display: inline-flex;
+  padding: 8px 16px;
+  background: rgba(139, 92, 246, 0.1);
+  color: rgba(196, 167, 255, 1);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  white-space: nowrap;
+}
+
+.exp-card .exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.exp-card .exp-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+
+.exp-card .exp-list li .bullet {
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, var(--violet-500), var(--indigo-500));
+  border-radius: 50%;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.exp-card .exp-list li span {
+  line-height: 1.6;
+}
+
+.exp-card .exp-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.exp-card .exp-tech span {
+  padding: 6px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(209, 213, 219, 1);
+  background: rgba(31, 41, 55, 0.5);
+  border-radius: 9999px;
+  border: 1px solid rgba(55, 65, 81, 0.5);
+}
+
+.timeline-end {
+  position: absolute;
+  left: 32px;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  background: rgba(55, 65, 81, 1);
+  border-radius: 50%;
+  transform: translate(-50%, 16px);
+}
+
+@media (min-width: 768px) {
+  .timeline-end { left: 50%; }
+}

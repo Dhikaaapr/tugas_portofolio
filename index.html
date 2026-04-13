@@ -1,39 +1,705 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/assets/profile/foto-andhika-porto.jpg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Andhika Presha Saputra</title>
+  <meta name="description" content="Andhika Presha Saputra is a Fullstack Developer building modern, responsive web and mobile applications."/>
+  <meta name="keywords" content="Andhika Presha Saputra, Fullstack Developer, Web Developer, Portfolio"/>
+  <meta name="author" content="Andhika Presha Saputra"/>
+  <meta name="theme-color" content="#07070d"/>
+  
+  <meta property="og:title" content="Portfolio | Andhika Presha Saputra"/>
+  <meta property="og:description" content="Fullstack Developer building modern web and mobile applications."/>
+  <meta property="og:image" content="assets/profile/foto-andhika-porto.jpg"/>
+  
+  <link rel="icon" type="image/png" href="assets/profile/foto-andhika-porto.jpg"/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/hero.css"/>
+  <link rel="stylesheet" href="css/about.css"/>
+  <link rel="stylesheet" href="css/skills.css"/>
+  <link rel="stylesheet" href="css/projects.css"/>
+  <link rel="stylesheet" href="css/experience.css"/>
+  <link rel="stylesheet" href="css/education.css"/>
+  <link rel="stylesheet" href="css/contact.css"/>
+  <link rel="stylesheet" href="css/footer.css"/>
+</head>
+<body>
+
+<!-- CHECKBOX HACK UNTUK MOBILE MENU (100% NO JS) -->
+<input type="checkbox" id="menu-toggle" class="mobile-toggle-checkbox" aria-hidden="true"/>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#home" class="nav-logo gradient-text">&lt;Andhika /&gt;</a>
     
-    <!-- Primary Meta Tags -->
-    <title>Portfolio | Andhika Presha Saputra</title>
-    <meta name="title" content="Portfolio | Andhika Presha Saputra" />
-    <meta name="description" content="Andhika Presha Saputra is a Fullstack Developer building modern, responsive web and mobile applications." />
-    <meta name="keywords" content="Andhika Presha Saputra, Fullstack Developer, Web Developer, Mobile Developer, Software Engineer, Portfolio" />
-    <meta name="author" content="Andhika Presha Saputra" />
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
     
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Portfolio | Andhika Presha Saputra" />
-    <meta property="og:description" content="Andhika Presha Saputra is a Fullstack Developer building modern, responsive web and mobile applications." />
-    <meta property="og:image" content="/assets/profile/foto-andhika-porto.jpg" />
+    <div class="nav-socials">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact.dhikaa@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/andhika-presha-saputra-23b0232b0/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/Dhikaaapr" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+    </div>
     
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="Portfolio | Andhika Presha Saputra" />
-    <meta property="twitter:description" content="Andhika Presha Saputra is a Fullstack Developer building modern, responsive web and mobile applications." />
-    <meta property="twitter:image" content="/assets/profile/foto-andhika-porto.jpg" />
+    <!-- LABEL UNTUK TRIGGER CHECKBOX MENU -->
+    <label for="menu-toggle" class="mobile-toggle" aria-label="Menu"></label>
+  </div>
+</nav>
+
+<!-- MOBILE MENU (DITAMPILKAN KALO CHECKBOX DICHECK) -->
+<div class="mobile-menu" id="mobMenu">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+  <div class="mobile-socials">
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact.dhikaa@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+    <a href="https://www.linkedin.com/in/andhika-presha-saputra-23b0232b0/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://github.com/Dhikaaapr" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="https://www.instagram.com/dhikprs" target="_blank"><i class="fab fa-instagram"></i></a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-background">
+    <div class="hero-orb hero-orb--purple"></div>
+    <div class="hero-orb hero-orb--blue"></div>
+    <div class="hero-orb hero-orb--pink"></div>
+    <div class="hero-grid-pattern"></div>
+    <div class="hero-vignette"></div>
+  </div>
+  
+  <div class="container">
+    <div class="hero-content">
+      
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="ping-dot"><span></span><span></span></span> 
+          Available for Projects
+        </div>
+        
+        <h1 class="hero-name">
+          Hi, I'm 
+          <span class="highlight">
+            <span class="gradient-text">Andhika</span>
+            <span class="underline-glow"></span>
+            <span class="underline-solid"></span>
+          </span>
+        </h1>
+        
+        <!-- TYPING EFFECT MURNI CSS (@keyframes steps) -->
+        <div class="hero-typed">
+          <span class="prefix">&gt; </span>
+          <div class="typed-text">A Fullstack Developer</div>
+        </div>
+        
+        <p class="hero-description">
+          I craft beautiful, performant web and mobile applications with modern technologies. Passionate about creating seamless user experiences.
+        </p>
+        
+        <div class="hero-buttons">
+          <a href="#contact" class="btn-primary">Let's Talk <i class="fas fa-arrow-right"></i></a>
+          <a href="assets/documents/CV_Andhika_Presha_Saputra.pdf" download class="btn-secondary" target="_blank">
+            <i class="fas fa-download"></i> Download CV
+          </a>
+        </div>
+        
+        <div class="hero-socials">
+          <span class="label">Find me on</span>
+          <div class="line"></div>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact.dhikaa@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://www.linkedin.com/in/andhika-presha-saputra-23b0232b0/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/Dhikaaapr" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.instagram.com/dhikprs" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      
+      <div class="hero-image-wrapper">
+        <div class="hero-image-container">
+          <div class="hero-ring-outer"></div>
+          <div class="hero-ring-inner"></div>
+          <div class="hero-image-glow"></div>
+          
+          <div class="hero-image-float">
+            <div class="hero-image-border">
+              <div class="image-inner">
+                <img src="assets/profile/foto-andhika-porto.jpg" alt="Andhika Presha Saputra"/>
+              </div>
+            </div>
+            
+            <div class="floating-badge floating-badge--status">
+              <div class="badge-row">
+                <div class="status-dot"><div class="dot-ping"></div><div class="dot"></div></div>
+                <span class="badge-text">Open for Work</span>
+              </div>
+            </div>
+            
+            <div class="floating-badge floating-badge--experience">
+              <div style="text-align:center">
+                <span class="big-number gradient-text">3+</span>
+                <p class="small-label">Years Coding</p>
+              </div>
+            </div>
+            
+            <div class="floating-badge floating-badge--tech">
+              <div style="text-align:center">
+                <span class="big-number gradient-text">15+</span>
+                <p class="small-label">Technologies</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
     
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#0a0a0f" />
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="bg-glow" style="top:0;right:0;width:600px;height:600px;background:rgba(139,92,246,.1)"></div>
+  <div class="bg-glow" style="bottom:0;left:0;width:400px;height:400px;background:rgba(99,102,241,.1)"></div>
+  
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image section-intro">
+        <div class="about-decoration-1"></div>
+        <div class="about-decoration-2"></div>
+        <div class="about-image-card">
+          <div class="about-image-inner">
+            <div class="about-image-aspect">
+              <img src="assets/profile/foto-andhika-porto.jpg" alt="About Andhika"/>
+            </div>
+            <div class="about-image-overlay"></div>
+          </div>
+        </div>
+        
+        <div class="about-floating-stats">
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-value gradient-text">10+</div>
+              <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value gradient-text">15+</div>
+              <div class="stat-label">Technologies</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="about-text-content section-intro">
+        <div>
+          <span class="section-label">About Me</span>
+          <h2 class="section-title">Turning ideas into <span class="gradient-text">reality</span></h2>
+        </div>
+        
+        <div class="about-description-block">
+          <p>I'm a passionate Fullstack Developer based in Indonesia, specializing in building modern web and mobile applications.</p>
+          <p>I love crafting beautiful user interfaces and creating seamless user experiences. My expertise spans from frontend technologies like React and Next.js to backend frameworks like Laravel and Express.</p>
+          <p>I'm currently pursuing my degree at Universitas Paramadina while working on exciting projects that combine my skills in web and mobile development.</p>
+        </div>
+        
+        <div class="feature-cards">
+          <div class="feature-card">
+            <div class="feature-icon-box violet"><i class="fas fa-code"></i></div>
+            <span>Clean Code</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-box purple"><i class="fas fa-sparkles"></i></div>
+            <span>Modern UI</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-box indigo"><i class="fas fa-bolt"></i></div>
+            <span>Fast Delivery</span>
+          </div>
+        </div>
+        
+        <a href="#contact" class="about-cta">Let's work together <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="bg-glow" style="bottom:0;left:25%;width:500px;height:500px;background:rgba(99,102,241,.1)"></div>
+  <div class="bg-glow" style="top:25%;right:-80px;width:320px;height:320px;background:rgba(139,92,246,.15)"></div>
+  
+  <div class="container section-intro">
+    <div>
+      <span class="section-label">Skills</span>
+      <h2 class="section-title">Technologies I <span class="gradient-text">Work With</span></h2>
+      <p class="section-subtitle">I love crafting aesthetic user experiences using modern technologies and best practices.</p>
+    </div>
     
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-gray-950">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <div class="skills-categories">
+      <!-- Category 1 -->
+      <div>
+        <div class="skill-category-header">
+          <h3>Languages</h3>
+          <div class="line"></div>
+        </div>
+        <div class="skills-row">
+          <div class="skill-card"><div class="glow" style="background:#E34F26"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(227,79,38,.1);color:#E34F26"><i class="fab fa-html5"></i></div><span class="skill-name">HTML</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#1572B6"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(21,114,182,.1);color:#1572B6"><i class="fab fa-css3-alt"></i></div><span class="skill-name">CSS</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#F7DF1E"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(247,223,30,.1);color:#F7DF1E"><i class="fab fa-js"></i></div><span class="skill-name">JavaScript</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#3178C6"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(49,120,198,.1);color:#3178C6"><i class="fas fa-code"></i></div><span class="skill-name">TypeScript</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#0175C2"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(1,117,194,.1);color:#0175C2"><i class="fas fa-code"></i></div><span class="skill-name">Dart</span></div></div>
+        </div>
+      </div>
+      
+      <!-- Category 2 -->
+      <div>
+        <div class="skill-category-header">
+          <h3>Frameworks & Libraries</h3>
+          <div class="line"></div>
+        </div>
+        <div class="skills-row">
+          <div class="skill-card"><div class="glow" style="background:#61DAFB"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(97,218,251,.1);color:#61DAFB"><i class="fab fa-react"></i></div><span class="skill-name">React</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#fff"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(255,255,255,.1);color:#fff"><i class="fas fa-n"></i></div><span class="skill-name">Next.js</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#06B6D4"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(6,182,212,.1);color:#06B6D4"><i class="fab fa-css3"></i></div><span class="skill-name">Tailwind</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#339933"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(51,153,51,.1);color:#339933"><i class="fab fa-node-js"></i></div><span class="skill-name">Node.js</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#fff"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(255,255,255,.1);color:#fff"><i class="fas fa-server"></i></div><span class="skill-name">Express</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#FF2D20"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(255,45,32,.1);color:#FF2D20"><i class="fab fa-laravel"></i></div><span class="skill-name">Laravel</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#02569B"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(2,86,155,.1);color:#02569B"><i class="fas fa-mobile-alt"></i></div><span class="skill-name">Flutter</span></div></div>
+        </div>
+      </div>
+      
+      <!-- Category 3 -->
+      <div>
+        <div class="skill-category-header">
+          <h3>Databases & Tools</h3>
+          <div class="line"></div>
+        </div>
+        <div class="skills-row">
+          <div class="skill-card"><div class="glow" style="background:#4479A1"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(68,121,161,.1);color:#4479A1"><i class="fas fa-database"></i></div><span class="skill-name">MySQL</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#3ECF8E"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(62,207,142,.1);color:#3ECF8E"><i class="fas fa-bolt"></i></div><span class="skill-name">Supabase</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#FFCA28"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(255,202,40,.1);color:#FFCA28"><i class="fas fa-fire"></i></div><span class="skill-name">Firebase</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#F05032"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(240,80,50,.1);color:#F05032"><i class="fab fa-git-alt"></i></div><span class="skill-name">Git</span></div></div>
+          <div class="skill-card"><div class="glow" style="background:#F24E1E"></div><div class="card-inner"><div class="skill-icon" style="background:rgba(242,78,30,.1);color:#F24E1E"><i class="fab fa-figma"></i></div><span class="skill-name">Figma</span></div></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="skills-stats">
+      <div class="skills-stats-grid">
+        <div class="stat"><div class="value gradient-text">5+</div><div class="label">Languages</div></div>
+        <div class="stat"><div class="value gradient-text">7+</div><div class="label">Frameworks</div></div>
+        <div class="stat"><div class="value gradient-text">2+</div><div class="label">Databases</div></div>
+        <div class="stat"><div class="value gradient-text">5+</div><div class="label">Tools</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="bg-glow" style="top:50%;left:-160px;width:384px;height:384px;background:rgba(168,85,247,.15)"></div>
+  <div class="bg-glow" style="bottom:0;right:0;width:500px;height:500px;background:rgba(99,102,241,.1)"></div>
+  
+  <div class="container section-intro">
+    <div class="projects-header">
+      <div>
+        <span class="section-label">Projects</span>
+        <h2 class="section-title">Featured <span class="gradient-text">Works</span></h2>
+        <p class="section-subtitle">Some things I've built with love, expertise, and a pinch of magical ingredients.</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="projects-scroll section-intro" id="projScroll">
+    <!-- Di CSS No-JS, modal-nya pake trick Anchor <a href="#id"> -->
+    <a href="#modal-taskhub" class="project-card" style="background:linear-gradient(135deg,#FF512F,#DD2476)">
+      <div class="phone-frame"><div class="phone-inner"><video src="assets/projects/aplikasi_taskhub.mp4" autoplay muted loop playsinline></video></div></div>
+      <div class="card-overlay"></div>
+      <div class="card-hover-overlay" style="background:linear-gradient(to top,#FF512Fee,transparent 60%)"></div>
+      <span class="mobile-badge">📱 Mobile App</span>
+      <div class="card-content">
+        <h3>TaskHub</h3>
+        <p class="card-desc">Aplikasi manajemen tugas real-time yang dibangun dengan Flutter dan Firebase.</p>
+        <div class="tech-tags"><span>Flutter</span><span>Firebase</span></div>
+        <div class="watch-text"><i class="fas fa-play"></i> Click to watch video</div>
+      </div>
+    </a>
+    
+    <a href="#modal-userapp" class="project-card" style="background:linear-gradient(135deg,#134E5E,#71B280)">
+      <div class="phone-frame"><div class="phone-inner"><video src="assets/projects/aplikasi_user.mp4" autoplay muted loop playsinline></video></div></div>
+      <div class="card-overlay"></div>
+      <div class="card-hover-overlay" style="background:linear-gradient(to top,#134E5Eee,transparent 60%)"></div>
+      <span class="mobile-badge">📱 Mobile App</span>
+      <div class="card-content">
+        <h3>Mentalist - User App</h3>
+        <p class="card-desc">Aplikasi mobile untuk pengguna mencari konselor dan tes kesehatan mental.</p>
+        <div class="tech-tags"><span>Flutter</span><span>Laravel</span><span>MySQL</span><span>Supabase</span></div>
+        <div class="watch-text"><i class="fas fa-play"></i> Click to watch video</div>
+      </div>
+    </a>
+    
+    <a href="#modal-counselorapp" class="project-card" style="background:linear-gradient(135deg,#5D26C1,#a17fe0)">
+      <div class="phone-frame"><div class="phone-inner"><video src="assets/projects/aplikasi_counselor.mp4" autoplay muted loop playsinline></video></div></div>
+      <div class="card-overlay"></div>
+      <div class="card-hover-overlay" style="background:linear-gradient(to top,#5D26C1ee,transparent 60%)"></div>
+      <span class="mobile-badge">📱 Mobile App</span>
+      <div class="card-content">
+        <h3>Mentalist - Counselor App</h3>
+        <p class="card-desc">Aplikasi khusus konselor untuk mengelola sesi dan chat pasien.</p>
+        <div class="tech-tags"><span>Flutter</span><span>Laravel</span><span>MySQL</span><span>Supabase</span></div>
+        <div class="watch-text"><i class="fas fa-play"></i> Click to watch video</div>
+      </div>
+    </a>
+    
+    <a href="#modal-adminapp" class="project-card" style="background:linear-gradient(135deg,#2C5364,#203A43)">
+      <div class="phone-frame"><div class="phone-inner"><video src="assets/projects/aplikasi%20admin.mp4" autoplay muted loop playsinline></video></div></div>
+      <div class="card-overlay"></div>
+      <div class="card-hover-overlay" style="background:linear-gradient(to top,#2C5364ee,transparent 60%)"></div>
+      <span class="mobile-badge">📱 Mobile App</span>
+      <div class="card-content">
+        <h3>Mentalist - Admin</h3>
+        <p class="card-desc">Aplikasi khusus admin untuk mengelola user, konselor, dan konten.</p>
+        <div class="tech-tags"><span>Flutter</span><span>Laravel</span><span>MySQL</span><span>Supabase</span></div>
+        <div class="watch-text"><i class="fas fa-play"></i> Click to watch video</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- PROJECTS MODAL (100% PURE HTML/CSS via Target Hack) -->
+<div class="project-modal" id="modal-taskhub">
+  <a href="#projects" class="modal-close-overlay"></a>
+  <div class="modal-content-wrapper modal-mobile-view">
+    <a href="#projects" class="close-btn"><i class="fas fa-times"></i></a>
+    <div class="modal-phone-frame">
+      <div class="modal-phone-glow"></div><div class="modal-phone-inner"><div class="notch"></div><video src="assets/projects/aplikasi_taskhub.mp4" controls autoplay muted loop playsinline></video></div>
+    </div>
+    <div class="modal-info-card">
+      <h3>TaskHub</h3><div class="tags"><span>Flutter</span><span>Firebase</span></div>
+      <p>Aplikasi manajemen tugas real-time yang dibangun dengan Flutter dan Firebase. Memungkinkan pengguna untuk melacak, mengelola, dan berkolaborasi dalam berbagai tugas secara efisien.</p>
+      <a href="https://github.com/Dhikaaapr" target="_blank" class="visit-btn">Visit Repository <i class="fas fa-external-link-alt"></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="project-modal" id="modal-userapp">
+  <a href="#projects" class="modal-close-overlay"></a>
+  <div class="modal-content-wrapper modal-mobile-view">
+    <a href="#projects" class="close-btn"><i class="fas fa-times"></i></a>
+    <div class="modal-phone-frame">
+      <div class="modal-phone-glow"></div><div class="modal-phone-inner"><div class="notch"></div><video src="assets/projects/aplikasi_user.mp4" controls autoplay muted loop playsinline></video></div>
+    </div>
+    <div class="modal-info-card">
+      <h3>Mentalist - User App</h3><div class="tags"><span>Flutter</span><span>Laravel</span><span>MySQL</span><span>Supabase</span></div>
+      <p>Aplikasi mobile untuk pengguna mencari konselor dan tes kesehatan mental. Dilengkapi dengan fitur chat, booking, dan mood tracker.</p>
+      <a href="https://github.com/Dhikaaapr" target="_blank" class="visit-btn">Visit Repository <i class="fas fa-external-link-alt"></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="project-modal" id="modal-counselorapp">
+  <a href="#projects" class="modal-close-overlay"></a>
+  <div class="modal-content-wrapper modal-mobile-view">
+    <a href="#projects" class="close-btn"><i class="fas fa-times"></i></a>
+    <div class="modal-phone-frame">
+      <div class="modal-phone-glow"></div><div class="modal-phone-inner"><div class="notch"></div><video src="assets/projects/aplikasi_counselor.mp4" controls autoplay muted loop playsinline></video></div>
+    </div>
+    <div class="modal-info-card">
+      <h3>Mentalist - Counselor App</h3><div class="tags"><span>Flutter</span><span>Laravel</span><span>MySQL</span><span>Supabase</span></div>
+      <p>Aplikasi khusus konselor untuk mengelola sesi dan chat pasien. Dashboard lengkap untuk monitoring schedule dan riwayat konsultasi.</p>
+      <a href="https://github.com/Dhikaaapr" target="_blank" class="visit-btn">Visit Repository <i class="fas fa-external-link-alt"></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="project-modal" id="modal-adminapp">
+  <a href="#projects" class="modal-close-overlay"></a>
+  <div class="modal-content-wrapper modal-mobile-view">
+    <a href="#projects" class="close-btn"><i class="fas fa-times"></i></a>
+    <div class="modal-phone-frame">
+      <div class="modal-phone-glow"></div><div class="modal-phone-inner"><div class="notch"></div><video src="assets/projects/aplikasi%20admin.mp4" controls autoplay muted loop playsinline></video></div>
+    </div>
+    <div class="modal-info-card">
+      <h3>Mentalist - Admin</h3><div class="tags"><span>Flutter</span><span>Laravel</span><span>MySQL</span><span>Supabase</span></div>
+      <p>Aplikasi khusus admin untuk mengelola user, konselor, dan konten. Manajemen sistem yang terintegrasi penuh dalam genggaman.</p>
+      <a href="https://github.com/Dhikaaapr" target="_blank" class="visit-btn">Visit Repository <i class="fas fa-external-link-alt"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="bg-glow" style="top:25%;right:0;width:500px;height:500px;background:rgba(139,92,246,.1)"></div>
+  <div class="bg-glow" style="bottom:0;left:25%;width:400px;height:400px;background:rgba(168,85,247,.1)"></div>
+  
+  <div class="container section-intro" style="max-width:1024px">
+    <div style="text-align:center;margin-bottom:64px">
+      <span class="section-label">Experience</span>
+      <h2 class="section-title">My <span class="gradient-text">Journey</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">My professional journey and the organizations I've been part of.</p>
+    </div>
+    
+    <div class="timeline">
+      <div class="timeline-line"></div>
+      <div class="timeline-items">
+        <div class="timeline-item">
+          <div class="timeline-dot"><div class="dot-ping"></div><div class="dot-inner"></div></div>
+          <div class="timeline-card">
+            <div class="exp-card">
+              <div class="card-glow"></div>
+              <div class="card-bg-deco"></div>
+              <div class="exp-icon">💼</div>
+              <div class="exp-header">
+                <div>
+                  <h3>Mentalist - Mental Health</h3>
+                  <p class="role">Fullstack Developer</p>
+                </div>
+                <span class="period-badge">Jan 2025 - Present</span>
+              </div>
+              <ul class="exp-list">
+                <li><div class="bullet"></div><span>Mengembangkan 3 aplikasi mobile terintegrasi: User App, Counselor App, dan Admin App</span></li>
+                <li><div class="bullet"></div><span>Membangun backend API lengkap menggunakan Laravel (auth, booking, chat)</span></li>
+                <li><div class="bullet"></div><span>Implementasi Supabase untuk database realtime subscriptions</span></li>
+                <li><div class="bullet"></div><span>Desain arsitektur sistem komunikasi scalable antar aplikasi</span></li>
+              </ul>
+              <div class="exp-tech"><span>Flutter</span><span>Laravel</span><span>Supabase</span><span>REST API</span></div>
+            </div>
+          </div>
+          <div class="timeline-spacer"></div>
+        </div>
+
+        <div class="timeline-item reverse">
+          <div class="timeline-dot"><div class="dot-ping"></div><div class="dot-inner"></div></div>
+          <div class="timeline-card">
+            <div class="exp-card">
+              <div class="card-glow"></div>
+              <div class="card-bg-deco"></div>
+              <div class="exp-icon">📱</div>
+              <div class="exp-header">
+                <div>
+                  <h3>TaskHub</h3>
+                  <p class="role">Mobile Developer</p>
+                </div>
+                <span class="period-badge">Nov 2024 - Des 2024</span>
+              </div>
+              <ul class="exp-list">
+                <li><div class="bullet"></div><span>Pengembangan apikasi mobile manajemen tugas menggunakan Flutter & Firebase</span></li>
+                <li><div class="bullet"></div><span>Membangun fitur Video Meet untuk rapat kelompok</span></li>
+                <li><div class="bullet"></div><span>Sistem Push Notification untuk reminder tugas</span></li>
+                <li><div class="bullet"></div><span>Firebase Auth & Cloud Firestore real-time sync data</span></li>
+              </ul>
+              <div class="exp-tech"><span>Flutter</span><span>Firebase</span><span>Cloud Firestore</span><span>Push Notifications</span></div>
+            </div>
+          </div>
+          <div class="timeline-spacer"></div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"><div class="dot-ping"></div><div class="dot-inner"></div></div>
+          <div class="timeline-card">
+            <div class="exp-card">
+              <div class="card-glow"></div>
+              <div class="card-bg-deco"></div>
+              <div class="exp-icon">🤖</div>
+              <div class="exp-header">
+                <div>
+                  <h3>Calmora</h3>
+                  <p class="role">AI & Frontend Developer</p>
+                </div>
+                <span class="period-badge">Sep 2024 - Jan 2025</span>
+              </div>
+              <ul class="exp-list">
+                <li><div class="bullet"></div><span>Pengembangan AI Chatbot konsultasi kesehatan mental via Gemini API</span></li>
+                <li><div class="bullet"></div><span>Membangun fitur Quiz interaktif asesmen kesehatan mental</span></li>
+                <li><div class="bullet"></div><span>Slicing desain ke halaman UI yang responsif dan interaktif</span></li>
+              </ul>
+              <div class="exp-tech"><span>JavaScript</span><span>Gemini API</span><span>Tailwind CSS</span><span>REST API</span></div>
+            </div>
+          </div>
+          <div class="timeline-spacer"></div>
+        </div>
+      </div>
+      <div class="timeline-end"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="bg-glow" style="top:33%;left:0;width:600px;height:600px;background:rgba(52,211,153,.1)"></div>
+  <div class="bg-glow" style="bottom:0;right:25%;width:500px;height:500px;background:rgba(45,212,191,.1)"></div>
+  
+  <div class="container section-intro" style="max-width:1024px">
+    <div style="text-align:center;margin-bottom:64px">
+      <span class="section-label" style="color:var(--emerald-400)">Education</span>
+      <h2 class="section-title">My <span class="gradient-text-emerald">Education</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">My academic journey and achievements in Information Technology.</p>
+    </div>
+    
+    <div class="edu-main-card">
+      <i class="fas fa-graduation-cap deco-icon"></i>
+      <div class="edu-content">
+        <div>
+          <span class="edu-status-badge">Still Ongoing</span>
+          <h3>Bachelor of Information Technology</h3>
+          <p class="uni">Universitas Paramadina</p>
+          <div class="edu-meta">
+            <span><i class="fas fa-calendar"></i> Sep 2023 - Jan 2026</span>
+            <span><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</span>
+          </div>
+        </div>
+        <div class="gpa-circle">
+          <span class="gpa-val">3.85</span>
+          <span class="gpa-label">GPA / 4.00</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="edu-grid">
+      <div class="edu-overview-card">
+        <div class="icon-box"><i class="fas fa-book-open"></i></div>
+        <h4>Overview</h4>
+        <p>Focused on Software Engineering, Human-Computer Interaction (HCI), and Full-Stack Web Development. Specialized in building robust software systems and user-centered applications. Completed a capstone project involving full-stack web development using modern technologies and industry best practices.</p>
+      </div>
+      
+      <div class="achievements-section">
+        <div class="achievements-header">
+          <div class="icon-box"><i class="fas fa-star"></i></div>
+          <h4>Key Achievements</h4>
+        </div>
+        <div class="achievement-cards">
+          <div class="achievement-card">
+            <h5>Data Classification and Summarization Using IBM Granite</h5>
+            <p>Mengikuti proyek pembelajaran yang berfokus pada pemanfaatan teknologi AI IBM Granite untuk melakukan klasifikasi data dan pembuatan ringkasan otomatis (summarization).</p>
+          </div>
+          <div class="achievement-card">
+            <h5>Beasiswa PSR</h5>
+            <p>Program beasiswa yang diselenggarakan oleh Universitas Paramadina untuk memberikan akses pendidikan tinggi bagi mereka yang berhak tetapi memiliki keterbatasan ekonomi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="bg-glow" style="bottom:0;left:25%;width:384px;height:384px;background:rgba(139,92,246,.1)"></div>
+  
+  <div class="container section-intro">
+    <div class="contact-card">
+      <div class="contact-grid">
+        
+        <div class="contact-info">
+          <div class="deco-circle-1"></div>
+          <div class="deco-circle-2"></div>
+          
+          <div class="info-top">
+            <span class="info-badge">Contact</span>
+            <h2>Let's start a <br/><span class="gradient-text">conversation</span></h2>
+            <p class="info-desc">Have a project in mind? Let's create something amazing together.</p>
+          </div>
+          
+          <div class="info-bottom">
+            <a href="mailto:contact.dhikaa@gmail.com" class="email-link">
+              <div class="email-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <p class="email-label">Email Me</p>
+                <p class="email-addr">contact.dhikaa@gmail.com</p>
+              </div>
+            </a>
+            
+            <div class="contact-socials">
+              <p class="soc-label">Follow Me</p>
+              <div class="slinks">
+                <a href="https://www.linkedin.com/in/andhika-presha-saputra-23b0232b0/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/Dhikaaapr" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.instagram.com/dhikprs" target="_blank"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-form-panel">
+          <!-- Tanpa JS form murni dikirim via email client default bawaan HP/Laptop -->
+          <form action="mailto:contact.dhikaa@gmail.com" method="post" enctype="text/plain" class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="John Doe" required/>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="john@example.com" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required/>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="submit-btn" id="submitBtn">
+                Send via Email App <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-bg"><div class="sky"></div></div>
+  <div class="footer-glow"></div>
+  
+  <div class="footer-content">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo gradient-text">&lt;Andhika /&gt;</a>
+        <p class="made-with">Made with <span class="heart">❤</span> by Andhika Presha Saputra</p>
+        <p class="copyright">&copy; 2026 All rights reserved.</p>
+      </div>
+      
+      <div class="footer-socials">
+        <a href="mailto:contact.dhikaa@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/andhika-presha-saputra-23b0232b0/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/Dhikaaapr" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.instagram.com/dhikprs" target="_blank"><i class="fab fa-instagram"></i></a>
+      </div>
+      
+      <!-- Kalau pure CSS ganti onclick nya jadi href ancor ke #home -->
+      <a href="#home" class="back-to-top" style="text-decoration:none">
+        Back to top <i class="fas fa-arrow-up"></i>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
 </html>

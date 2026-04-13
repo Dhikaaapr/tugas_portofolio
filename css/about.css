@@ -1,0 +1,226 @@
+/* ============================================================
+   ABOUT.CSS - About Section Styles
+   ============================================================ */
+
+.about-grid {
+  display: grid;
+  gap: 64px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 96px;
+  }
+}
+
+/* ----- About Image Container ----- */
+.about-image {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .about-image { margin: 0; }
+}
+
+.about-decoration-1 {
+  position: absolute;
+  top: -32px;
+  right: -32px;
+  width: 128px;
+  height: 128px;
+  border: 2px solid rgba(139, 92, 246, 0.2);
+  border-radius: 24px;
+  animation: float 10s ease-in-out infinite;
+}
+
+.about-decoration-2 {
+  position: absolute;
+  bottom: -32px;
+  left: -32px;
+  width: 160px;
+  height: 160px;
+  border: 2px solid rgba(99, 102, 241, 0.2);
+  border-radius: 24px;
+  animation: float 12s ease-in-out infinite reverse;
+}
+
+.about-image-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(168, 85, 247, 0.2), rgba(99, 102, 241, 0.2));
+  border-radius: 24px;
+  padding: 8px;
+}
+
+.about-image-inner {
+  position: relative;
+  background: var(--bg-secondary);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.about-image-aspect {
+  aspect-ratio: 4 / 5;
+}
+
+.about-image-aspect img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13, 13, 24, 0.8), transparent, transparent);
+}
+
+/* ----- About Floating Stats ----- */
+.about-floating-stats {
+  position: absolute;
+  right: -24px;
+  bottom: -24px;
+  background: rgba(13, 13, 24, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  border: 1px solid rgba(75, 85, 99, 0.5);
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  animation: float 4s ease-in-out infinite;
+}
+
+@media (min-width: 1024px) {
+  .about-floating-stats { right: -48px; }
+}
+
+.about-floating-stats .stats-row {
+  display: flex;
+  gap: 24px;
+}
+
+.about-floating-stats .stat-item {
+  text-align: center;
+}
+
+.about-floating-stats .stat-item + .stat-item {
+  border-left: 1px solid rgba(75, 85, 99, 0.5);
+  padding-left: 24px;
+}
+
+.about-floating-stats .stat-value {
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+
+.about-floating-stats .stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+/* ----- About Text Content ----- */
+.about-text-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.about-description-block {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-description-block p {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+/* ----- Features ----- */
+.feature-cards {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .feature-cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+.feature-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(17, 24, 39, 0.5);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  border: 1px solid rgba(31, 41, 55, 0.5);
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  border-color: rgba(75, 85, 99, 1);
+  transform: translateY(-5px);
+}
+
+.feature-icon-box {
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+  font-size: 1.5rem;
+}
+
+.feature-icon-box.violet { background: rgba(139, 92, 246, 0.1); color: var(--violet-400); }
+.feature-icon-box.purple { background: rgba(168, 85, 247, 0.1); color: var(--purple-400); }
+.feature-icon-box.indigo { background: rgba(99, 102, 241, 0.1); color: var(--indigo-400); }
+
+.feature-card span {
+  font-weight: 600;
+  color: rgba(209, 213, 219, 1);
+  transition: color 0.3s ease;
+}
+
+.feature-card:hover span {
+  color: var(--text-primary);
+}
+
+/* ----- Main Stats ----- */
+.about-main-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding-top: 24px;
+}
+
+.about-main-stats .stat-item .value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.about-main-stats .stat-item .label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ----- CTA ----- */
+.about-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--violet-400);
+  font-weight: 600;
+  font-size: 1.125rem;
+  transition: all 0.3s ease;
+}
+
+.about-cta:hover { color: rgba(196, 167, 255, 1); }
+
+.about-cta .arrow { transition: transform 0.3s ease; }
+.about-cta:hover .arrow { transform: translateX(8px); }

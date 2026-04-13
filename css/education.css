@@ -1,0 +1,230 @@
+/* ============================================================
+   EDUCATION.CSS - Education Section Styles
+   ============================================================ */
+
+/* ----- Main Education Card ----- */
+.edu-main-card {
+  position: relative;
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  border: 1px solid rgba(31, 41, 55, 0.5);
+  padding: 32px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+@media (min-width: 768px) {
+  .edu-main-card { padding: 40px; }
+}
+
+.edu-main-card:hover {
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.edu-main-card .deco-icon {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  opacity: 0.1;
+  font-size: 7.5rem;
+  color: var(--text-primary);
+  transition: opacity 0.3s ease;
+}
+
+.edu-main-card:hover .deco-icon {
+  opacity: 0.2;
+}
+
+.edu-main-card .edu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 1024px) {
+  .edu-main-card .edu-content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.edu-status-badge {
+  display: inline-flex;
+  padding: 6px 16px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #064e3b;
+  background: var(--emerald-400);
+  border-radius: 9999px;
+  box-shadow: 0 4px 15px rgba(52, 211, 153, 0.2);
+  margin-bottom: 16px;
+}
+
+.edu-main-card h3 {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.edu-main-card .uni {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.edu-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.edu-meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edu-meta svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* GPA Circle Indicator */
+.gpa-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--emerald-400), var(--teal-400));
+  border-radius: 50%;
+  box-shadow: 0 8px 30px rgba(52, 211, 153, 0.3);
+}
+
+.gpa-circle .gpa-val {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.gpa-circle .gpa-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(209, 250, 229, 1);
+}
+
+/* ----- Education Sub-Grid ----- */
+.edu-grid {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .edu-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.edu-overview-card {
+  position: relative;
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  border: 1px solid rgba(31, 41, 55, 0.5);
+  padding: 32px;
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.edu-overview-card:hover {
+  border-color: rgba(45, 212, 191, 0.3);
+}
+
+.edu-overview-card .icon-box {
+  display: inline-flex;
+  padding: 12px;
+  background: rgba(45, 212, 191, 0.1);
+  border-radius: 16px;
+  margin-bottom: 20px;
+  font-size: 1.75rem;
+  color: var(--teal-400);
+}
+
+.edu-overview-card h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.edu-overview-card p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ----- Achievements ----- */
+.achievements-section .achievements-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.achievements-section .achievements-header .icon-box {
+  display: inline-flex;
+  padding: 8px;
+  background: rgba(251, 191, 36, 0.1);
+  border-radius: 12px;
+  font-size: 1.5rem;
+  color: var(--amber-400);
+}
+
+.achievements-section .achievements-header h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.achievements-section .achievement-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.achievement-card {
+  position: relative;
+  background: rgba(17, 24, 39, 0.5);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  border: 1px solid rgba(31, 41, 55, 0.5);
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.achievement-card:hover {
+  border-color: rgba(251, 191, 36, 0.3);
+  transform: scale(1.02);
+}
+
+.achievement-card h5 {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.achievement-card p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}

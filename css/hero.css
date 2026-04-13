@@ -1,0 +1,420 @@
+/* ============================================================
+   HERO.CSS - Hero Section Styles
+   ============================================================ */
+
+/* ----- Hero Section Layout ----- */
+#home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-height);
+}
+
+/* ----- Animated Background ----- */
+.hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: glowPulse 8s ease-in-out infinite;
+}
+
+.hero-orb--purple {
+  top: -160px;
+  left: -160px;
+  width: 600px;
+  height: 600px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.4), rgba(88, 28, 135, 0.2));
+}
+
+.hero-orb--blue {
+  bottom: -80px;
+  right: -80px;
+  width: 700px;
+  height: 700px;
+  background: linear-gradient(315deg, rgba(99, 102, 241, 0.3), rgba(30, 58, 138, 0.2));
+  animation-delay: 2s;
+  animation-duration: 10s;
+}
+
+.hero-orb--pink {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2));
+  animation-delay: 4s;
+  animation-duration: 12s;
+}
+
+.hero-grid-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+/* ----- Hero Content Grid ----- */
+.hero-content {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+  min-height: calc(100vh - 6rem);
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr 1fr; }
+}
+
+/* ----- Hero Text ----- */
+.hero-text {
+  order: 2;
+  text-align: center;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+@media (min-width: 1024px) {
+  .hero-text {
+    order: 1;
+    text-align: left;
+  }
+}
+
+/* Available Badge */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(167, 139, 250, 0.9);
+  background: rgba(139, 92, 246, 0.1);
+  border-radius: 9999px;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  backdrop-filter: blur(8px);
+  margin-bottom: 24px;
+}
+
+.ping-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+}
+
+.ping-dot span:first-child {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--violet-400);
+  opacity: 0.75;
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.ping-dot span:last-child {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--violet-500);
+}
+
+/* Hero Name */
+.hero-name {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.hero-name .highlight {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-name .underline-glow {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.5), rgba(99, 102, 241, 0.5));
+  filter: blur(4px);
+  z-index: -1;
+  animation: fadeIn 1s ease 1.2s both;
+}
+
+.hero-name .underline-solid {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--violet-500), var(--indigo-500));
+  border-radius: 2px;
+  animation: fadeIn 1s ease 1.2s both;
+}
+
+/* Typed Text (CSS Only) */
+.hero-typed {
+  font-size: clamp(1.1rem, 3vw, 1.75rem);
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  margin-bottom: 32px;
+  min-height: 2.5rem;
+  display: inline-flex;
+}
+
+.hero-typed .prefix { color: var(--text-muted); margin-right: 8px;}
+
+/* CSS Typing Effect */
+.hero-typed .typed-text { 
+  color: rgba(167, 139, 250, 0.9);
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid var(--violet-400);
+  animation: 
+    typing 4s steps(21, end) infinite, 
+    blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+  0%, 10% { width: 0; }
+  45%, 55% { width: 21ch; } /* "A Fullstack Developer" is 21 chars */
+  90%, 100% { width: 0; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: var(--violet-400); }
+}
+
+/* Hero Description */
+.hero-description {
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  max-width: 560px;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+@media (min-width: 1024px) {
+  .hero-description { margin-left: 0; margin-right: auto; }
+}
+
+@media (max-width: 1023px) {
+  .hero-description { margin: 0 auto 40px; }
+}
+
+/* Hero Buttons */
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 48px;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-buttons { justify-content: flex-start; }
+}
+
+/* Hero Social Links */
+.hero-socials {
+  display: none;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (min-width: 640px) { .hero-socials { display: flex; } }
+@media (min-width: 1024px) { .hero-socials { justify-content: flex-start; } }
+@media (max-width: 1023px) { .hero-socials { justify-content: center; } }
+
+.hero-socials .label { color: var(--text-muted); font-size: 0.875rem; font-weight: 500; }
+.hero-socials .line { height: 1px; width: 60px; background: linear-gradient(90deg, rgba(75, 85, 99, 1), transparent); }
+
+.hero-socials a {
+  padding: 12px;
+  color: var(--text-secondary);
+  background: rgba(31, 41, 55, 0.4);
+  border-radius: 12px;
+  border: 1px solid rgba(75, 85, 99, 0.5);
+  transition: all 0.3s ease;
+  display: flex;
+}
+
+.hero-socials a:hover {
+  color: var(--text-primary);
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(139, 92, 246, 0.3);
+  transform: translateY(-4px);
+}
+
+/* ----- Hero Profile Image ----- */
+.hero-image-wrapper {
+  order: 1;
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+  animation: fadeIn 0.8s ease 0.4s both;
+}
+
+@media (min-width: 1024px) {
+  .hero-image-wrapper { order: 2; justify-content: flex-end; padding: 0; }
+}
+
+.hero-image-container { position: relative; }
+
+.hero-ring-outer {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  border: 1px dashed rgba(139, 92, 246, 0.3);
+  animation: spin 30s linear infinite;
+}
+
+.hero-ring-inner {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px dashed rgba(99, 102, 241, 0.2);
+  animation: spinReverse 20s linear infinite;
+}
+
+.hero-image-glow {
+  position: absolute;
+  inset: -16px;
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.4), rgba(168, 85, 247, 0.4), rgba(99, 102, 241, 0.4));
+  border-radius: 50%;
+  filter: blur(30px);
+  opacity: 0.6;
+}
+
+.hero-image-float {
+  animation: float 4s ease-in-out infinite;
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+
+@media (min-width: 640px) { .hero-image-float { width: 320px; height: 320px; } }
+@media (min-width: 1024px) { .hero-image-float { width: 400px; height: 400px; } }
+
+.hero-image-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet-500), var(--purple-400), var(--indigo-500));
+  padding: 6px;
+  box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+}
+
+.hero-image-border .image-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.hero-image-border .image-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Floating Badges */
+.floating-badge {
+  position: absolute;
+  padding: 10px 16px;
+  background: rgba(13, 13, 24, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  border: 1px solid rgba(75, 85, 99, 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  animation: float 3s ease-in-out infinite;
+}
+
+.floating-badge--status { right: 0; top: 16px; }
+@media (min-width: 640px) { .floating-badge--status { right: -16px; top: 48px; } }
+
+.floating-badge--experience { left: 0; bottom: 16px; animation-delay: 1s; }
+@media (min-width: 640px) { .floating-badge--experience { left: -16px; bottom: 64px; } }
+
+.floating-badge--tech { bottom: -16px; left: 50%; transform: translateX(-50%); animation-delay: 2s; }
+
+.floating-badge .badge-row { display: flex; align-items: center; gap: 10px; }
+
+.status-dot { position: relative; }
+.status-dot .dot { width: 10px; height: 10px; background: #22c55e; border-radius: 50%; }
+.status-dot .dot-ping { position: absolute; inset: 0; background: #22c55e; border-radius: 50%; animation: ping 1.5s infinite; opacity: 0.5; }
+
+.floating-badge .badge-text { font-size: 0.8rem; font-weight: 500; }
+@media (min-width: 640px) { .floating-badge .badge-text { font-size: 0.875rem; } }
+
+.floating-badge .big-number { font-size: 1.3rem; font-weight: 700; }
+@media (min-width: 640px) { .floating-badge .big-number { font-size: 1.875rem; } }
+
+.floating-badge .small-label { font-size: 0.625rem; color: var(--text-secondary); margin-top: 2px; }
+@media (min-width: 640px) { .floating-badge .small-label { font-size: 0.75rem; } }
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: fadeIn 1s ease 2.5s both;
+}
+
+@media (min-width: 1024px) { .scroll-indicator { display: flex; } }
+
+.scroll-indicator span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.scroll-indicator .mouse {
+  width: 24px;
+  height: 40px;
+  border-radius: 12px;
+  border: 2px solid rgba(75, 85, 99, 0.5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.scroll-indicator .wheel {
+  width: 6px;
+  height: 6px;
+  background: var(--violet-500);
+  border-radius: 50%;
+  animation: scrollBounce 2s infinite;
+}
