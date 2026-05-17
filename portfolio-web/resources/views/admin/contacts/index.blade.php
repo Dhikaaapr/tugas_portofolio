@@ -1,64 +1,67 @@
 @extends('layouts.admin')
 
-@section('page-title', 'Contact Messages')
+@section('page-title', 'Visitor Messages')
 
 @section('content')
-<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-    <div class="p-6 border-b border-gray-200">
-        <h3 class="text-lg font-bold text-gray-800">Messages dari Pengunjung</h3>
-    </div>
+<div class="mb-6">
+    <p class="text-sm text-gray-500">Feedback and inquiries from your portfolio visitors.</p>
+</div>
 
+<div class="glass-card overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead>
-                <tr class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
-                    <th class="px-6 py-4 font-semibold">From</th>
-                    <th class="px-6 py-4 font-semibold">Subject</th>
-                    <th class="px-6 py-4 font-semibold">Date</th>
-                    <th class="px-6 py-4 font-semibold">Status</th>
-                    <th class="px-6 py-4 font-semibold text-right">Actions</th>
+                <tr class="border-b border-white/5 bg-white/5">
+                    <th class="px-6 py-4 text-[10px] uppercase font-black tracking-widest text-gray-500">Status</th>
+                    <th class="px-6 py-4 text-[10px] uppercase font-black tracking-widest text-gray-500">Sender</th>
+                    <th class="px-6 py-4 text-[10px] uppercase font-black tracking-widest text-gray-500">Subject</th>
+                    <th class="px-6 py-4 text-[10px] uppercase font-black tracking-widest text-gray-500">Date</th>
+                    <th class="px-6 py-4 text-[10px] uppercase font-black tracking-widest text-gray-500 text-right">Actions</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200">
-                @forelse($messages as $msg)
-                <tr class="hover:bg-gray-50 transition-colors {{ $msg->status === 'new' ? 'bg-indigo-50/30' : '' }}">
+            <tbody class="divide-y divide-white/5">
+                @forelse($messages as $message)
+                <tr class="hover:bg-white/5 transition-colors group {{ $message->status == 'new' ? 'bg-indigo-500/5' : '' }}">
                     <td class="px-6 py-4">
-                        <p class="font-bold text-gray-800 {{ $msg->status === 'new' ? 'text-indigo-700' : '' }}">
-                            {{ $msg->name }}
-                            @if($msg->status === 'new')
-                                <span class="ml-1 w-2 h-2 rounded-full bg-indigo-600 inline-block"></span>
-                            @endif
-                        </p>
-                        <p class="text-xs text-gray-500">{{ $msg->email }}</p>
+                        @if($message->status == 'new')
+                            <span class="flex items-center text-indigo-400 text-[10px] font-bold uppercase tracking-wider">
+                                <span class="w-2 h-2 rounded-full bg-indigo-500 mr-2 shadow-[0_0_8px_rgba(99,102,241,0.8)] animate-pulse"></span>
+                                New
+                            </span>
+                        @elseif($message->status == 'read')
+                            <span class="text-gray-500 text-[10px] font-bold uppercase tracking-wider">Read</span>
+                        @else
+                            <span class="text-gray-600 text-[10px] font-bold uppercase tracking-wider">Archived</span>
+                        @endif
                     </td>
                     <td class="px-6 py-4">
-                        <p class="text-sm text-gray-700 line-clamp-1">{{ $msg->subject }}</p>
-                    </td>
-                    <td class="px-6 py-4 text-xs text-gray-500 font-medium">
-                        {{ $msg->created_at->diffForHumans() }}
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[10px] font-bold border border-white/5">
+                                {{ substr($message->name, 0, 1) }}
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-bold text-white truncate">{{ $message->name }}</p>
+                                <p class="text-[10px] text-gray-500 truncate">{{ $message->email }}</p>
+                            </div>
+                        </div>
                     </td>
                     <td class="px-6 py-4">
-                        @php
-                            $statusColors = [
-                                'new' => 'bg-red-100 text-red-700',
-                                'read' => 'bg-green-100 text-green-700',
-                                'archived' => 'bg-gray-100 text-gray-700'
-                            ];
-                        @endphp
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase {{ $statusColors[$msg->status] }}">
-                            {{ $msg->status }}
-                        </span>
+                        <p class="text-sm text-gray-300 truncate max-w-[250px]">{{ $message->subject }}</p>
+                    </td>
+                    <td class="px-6 py-4">
+                        <p class="text-[10px] text-gray-500 font-bold">{{ $message->created_at->format('d M Y') }}</p>
+                        <p class="text-[9px] text-gray-600">{{ $message->created_at->format('H:i') }}</p>
                     </td>
                     <td class="px-6 py-4 text-right">
-                        <div class="flex justify-end space-x-2">
-                            <a href="{{ route('admin.contacts.show', $msg) }}" class="text-indigo-600 hover:text-indigo-900 p-1 rounded-md hover:bg-indigo-50" title="Read Message">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        <div class="flex items-center justify-end space-x-2">
+                            <a href="{{ route('admin.contacts.show', $message) }}" class="w-9 h-9 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition-all">
+                                <i class="fas fa-eye text-xs"></i>
                             </a>
-                            <form action="{{ route('admin.contacts.destroy', $msg) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus pesan ini?')">
+                            <form action="{{ route('admin.contacts.destroy', $message) }}" method="POST" class="inline" onsubmit="return confirm('Hapus pesan ini?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-red-600 hover:text-red-900 p-1 rounded-md hover:bg-red-50">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                <button type="submit" class="w-9 h-9 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+                                    <i class="fas fa-trash text-xs"></i>
                                 </button>
                             </form>
                         </div>
@@ -66,8 +69,9 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="px-6 py-10 text-center text-gray-500 italic">
-                        Belum ada pesan masuk.
+                    <td colspan="5" class="px-6 py-20 text-center text-gray-500">
+                        <i class="fas fa-inbox text-4xl mb-4 opacity-20"></i>
+                        <p>No messages in your inbox.</p>
                     </td>
                 </tr>
                 @endforelse

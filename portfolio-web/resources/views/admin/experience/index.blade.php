@@ -1,68 +1,68 @@
 @extends('layouts.admin')
 
-@section('page-title', 'Manage Experience')
+@section('page-title', 'Professional Journey')
 
 @section('content')
-<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-    <div class="p-6 border-b border-gray-200 flex justify-between items-center">
-        <h3 class="text-lg font-bold text-gray-800">Daftar Pengalaman Kerja</h3>
-        <a href="{{ route('admin.experience.create') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
-            + Tambah Pengalaman
-        </a>
+<div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+        <p class="text-sm text-gray-500">Managing your career timeline and projects.</p>
     </div>
+    <a href="{{ route('admin.experience.create') }}" class="inline-flex items-center px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition-all shadow-lg shadow-indigo-500/20 glow-button">
+        <i class="fas fa-plus mr-2"></i> Add Journey
+    </a>
+</div>
 
-    <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-            <thead>
-                <tr class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
-                    <th class="px-6 py-4 font-semibold">Company / Location</th>
-                    <th class="px-6 py-4 font-semibold">Position</th>
-                    <th class="px-6 py-4 font-semibold">Duration</th>
-                    <th class="px-6 py-4 font-semibold text-right">Actions</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200">
-                @forelse($experiences as $exp)
-                <tr class="hover:bg-gray-50 transition-colors">
-                    <td class="px-6 py-4">
-                        <p class="font-bold text-gray-800">{{ $exp->company }}</p>
-                        <p class="text-xs text-gray-500 italic">{{ $exp->location }}</p>
-                    </td>
-                    <td class="px-6 py-4">
-                        <p class="text-sm text-gray-700 font-medium">{{ $exp->position }}</p>
-                    </td>
-                    <td class="px-6 py-4">
-                        <div class="text-xs text-gray-600">
-                            <p>{{ \Carbon\Carbon::parse($exp->start_date)->format('M Y') }} - {{ $exp->end_date ? \Carbon\Carbon::parse($exp->end_date)->format('M Y') : 'Present' }}</p>
-                            @if($exp->duration)
-                                <p class="text-[10px] text-gray-400">({{ $exp->duration }})</p>
-                            @endif
-                        </div>
-                    </td>
-                    <td class="px-6 py-4 text-right">
-                        <div class="flex justify-end space-x-2">
-                            <a href="{{ route('admin.experience.edit', $exp) }}" class="text-indigo-600 hover:text-indigo-900 p-1 rounded-md hover:bg-indigo-50">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                            </a>
-                            <form action="{{ route('admin.experience.destroy', $exp) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="text-red-600 hover:text-red-900 p-1 rounded-md hover:bg-red-50">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                </button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-                @empty
-                <tr>
-                    <td colspan="4" class="px-6 py-10 text-center text-gray-500 italic">
-                        Belum ada data pengalaman kerja.
-                    </td>
-                </tr>
-                @endforelse
-            </tbody>
-        </table>
+<div class="space-y-4">
+    @forelse($experiences as $experience)
+    <div class="glass-card p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 group hover:border-indigo-500/30 transition-all">
+        <div class="flex items-start space-x-6 flex-1 min-w-0">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-2xl text-indigo-400 border border-white/5 group-hover:scale-110 transition-transform flex-shrink-0">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <h4 class="text-lg font-bold text-white truncate">{{ $experience->company }}</h4>
+                    <span class="px-2 py-0.5 bg-indigo-500/10 text-indigo-400 text-[9px] font-black uppercase tracking-widest rounded border border-indigo-500/20">
+                        {{ $experience->position }}
+                    </span>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-4 text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-3">
+                    <span><i class="far fa-calendar-alt mr-1 text-indigo-500"></i> {{ $experience->start_date }} - {{ $experience->end_date ?: 'Present' }}</span>
+                    @if($experience->location)
+                        <span><i class="fas fa-map-marker-alt mr-1 text-indigo-500"></i> {{ $experience->location }}</span>
+                    @endif
+                </div>
+
+                @if($experience->technologies)
+                <div class="flex flex-wrap gap-1 mt-2">
+                    @foreach(explode(',', $experience->technologies) as $tech)
+                        <span class="text-[9px] text-gray-400 bg-white/5 px-2 py-0.5 rounded border border-white/5">{{ trim($tech) }}</span>
+                    @endforeach
+                </div>
+                @endif
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-3 ml-auto lg:ml-0">
+            <a href="{{ route('admin.experience.edit', $experience) }}" class="w-10 h-10 rounded-xl bg-white/5 text-gray-400 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition-all">
+                <i class="fas fa-edit"></i>
+            </a>
+            <form action="{{ route('admin.experience.destroy', $experience) }}" method="POST" style="display:inline;">
+                @csrf
+                @method('DELETE')
+                <button type="submit" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')" class="w-10 h-10 rounded-xl bg-white/5 text-gray-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-lg hover:shadow-red-500/20">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </form>
+        </div>
     </div>
+    @empty
+    <div class="py-20 glass-card text-center text-gray-500">
+        <i class="fas fa-history text-4xl mb-4 opacity-20"></i>
+        <p>No journey records found.</p>
+    </div>
+    @endforelse
 </div>
 @endsection
+

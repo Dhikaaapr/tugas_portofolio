@@ -74,9 +74,13 @@ class SkillController extends Controller
      */
     public function destroy(Skill $skill)
     {
-        $skill->delete();
-
-        return redirect()->route('admin.skills.index')
-            ->with('success', 'Skill berhasil dihapus!');
+        try {
+            $skill->delete();
+            return redirect()->route('admin.skills.index')
+                ->with('success', 'Skill berhasil dihapus!');
+        } catch (\Exception $e) {
+            return redirect()->route('admin.skills.index')
+                ->with('error', 'Error menghapus skill: ' . $e->getMessage());
+        }
     }
 }

@@ -1,57 +1,67 @@
 @extends('layouts.admin')
 
-@section('page-title', 'Read Message')
+@section('page-title', 'Message Details')
 
 @section('content')
-<div class="max-w-4xl mx-auto bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-    <div class="p-6 border-b border-gray-200 flex justify-between items-center">
-        <div class="flex items-center space-x-4">
-            <a href="{{ route('admin.contacts.index') }}" class="text-gray-400 hover:text-gray-600">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-            </a>
-            <h3 class="text-lg font-bold text-gray-800">Detail Pesan</h3>
-        </div>
-        <div class="flex items-center space-x-2">
-            <form action="{{ route('admin.contacts.update-status', $contact) }}" method="POST">
+<div class="max-w-4xl mx-auto">
+    <div class="mb-6 flex items-center justify-between">
+        <a href="{{ route('admin.contacts.index') }}" class="w-10 h-10 glass-card flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <div class="flex space-x-2">
+            <form action="{{ route('admin.contacts.destroy', $message) }}" method="POST" onsubmit="return confirm('Hapus pesan ini?')">
                 @csrf
-                @method('PATCH')
-                <select name="status" onchange="this.form.submit()" class="text-xs font-bold uppercase rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
-                    <option value="new" {{ $contact->status === 'new' ? 'selected' : '' }}>New</option>
-                    <option value="read" {{ $contact->status === 'read' ? 'selected' : '' }}>Read</option>
-                    <option value="archived" {{ $contact->status === 'archived' ? 'selected' : '' }}>Archived</option>
-                </select>
+                @method('DELETE')
+                <button type="submit" class="px-4 py-2 bg-red-500/10 text-red-400 border border-red-500/20 rounded-lg text-xs font-bold hover:bg-red-500 hover:text-white transition-all">
+                    <i class="fas fa-trash mr-1"></i> Delete
+                </button>
             </form>
         </div>
     </div>
 
-    <div class="p-8">
-        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-8 border-b border-gray-100 pb-6">
-            <div>
-                <h4 class="text-2xl font-bold text-gray-800 mb-1">{{ $contact->subject }}</h4>
-                <p class="text-sm text-gray-500">From: <span class="font-semibold text-gray-700">{{ $contact->name }}</span> ({{ $contact->email }})</p>
+    <div class="glass-card overflow-hidden">
+        {{-- Header Pesan --}}
+        <div class="p-8 border-b border-white/5 bg-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center space-x-4">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-2xl font-black text-white shadow-lg">
+                    {{ substr($message->name, 0, 1) }}
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-white">{{ $message->name }}</h3>
+                    <p class="text-indigo-400 text-sm">{{ $message->email }}</p>
+                </div>
             </div>
-            <div class="mt-4 md:mt-0 text-right">
-                <p class="text-sm text-gray-400">{{ $contact->created_at->format('d M Y, H:i') }}</p>
-                <p class="text-xs text-gray-400">({{ $contact->created_at->diffForHumans() }})</p>
+            <div class="text-right">
+                <p class="text-xs text-gray-500 font-bold uppercase tracking-widest">{{ $message->created_at->format('l, d F Y') }}</p>
+                <p class="text-xs text-gray-600 mt-1">{{ $message->created_at->format('H:i') }} ({{ $message->created_at->diffForHumans() }})</p>
             </div>
         </div>
 
-        <div class="prose max-w-none text-gray-700 whitespace-pre-line leading-relaxed">
-            {{ $contact->message }}
-        </div>
+        {{-- Isi Pesan --}}
+        <div class="p-8">
+            <div class="mb-6">
+                <span class="text-[10px] uppercase font-black tracking-widest text-gray-500 block mb-2">Subject</span>
+                <h4 class="text-lg font-bold text-gray-200">{{ $message->subject }}</h4>
+            </div>
 
-        <div class="mt-12 pt-8 border-t border-gray-100 flex justify-end space-x-4">
-            <a href="mailto:{{ $contact->email }}?subject=Re: {{ $contact->subject }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg font-bold transition-colors flex items-center">
-                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                Reply via Email
-            </a>
-            <form action="{{ route('admin.contacts.destroy', $contact) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus pesan ini?')">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="border border-red-200 text-red-600 hover:bg-red-50 px-6 py-2 rounded-lg font-bold transition-colors">
-                    Delete Message
-                </button>
-            </form>
+            <div class="mb-10">
+                <span class="text-[10px] uppercase font-black tracking-widest text-gray-500 block mb-2">Message Content</span>
+                <div class="bg-white/5 border border-white/5 rounded-2xl p-6 text-gray-300 leading-relaxed whitespace-pre-line">
+                    {{ $message->message }}
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs text-gray-500">Status:</span>
+                    <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 text-[10px] font-bold rounded-full border border-indigo-500/20 uppercase tracking-widest">
+                        {{ $message->status }}
+                    </span>
+                </div>
+                <a href="mailto:{{ $message->email }}?subject=Re: {{ $message->subject }}" class="w-full md:w-auto px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition-all shadow-lg shadow-indigo-500/20 glow-button text-center">
+                    <i class="fas fa-reply mr-2"></i> Reply via Email
+                </a>
+            </div>
         </div>
     </div>
 </div>

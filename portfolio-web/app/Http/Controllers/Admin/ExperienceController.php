@@ -33,17 +33,18 @@ class ExperienceController extends Controller
         $validated = $request->validate([
             'company' => 'required|string|max:255',
             'position' => 'required|string|max:255',
-            'start_date' => 'required|date',
-            'end_date' => 'nullable|date',
+            'start_date' => 'required|string|max:255',
+            'end_date' => 'nullable|string|max:255',
             'duration' => 'nullable|string|max:255',
             'description' => 'required|string',
             'location' => 'nullable|string|max:255',
+            'technologies' => 'nullable|string',
         ]);
 
         Experience::create($validated);
 
         return redirect()->route('admin.experience.index')
-            ->with('success', 'Experience record created successfully.');
+            ->with('success', 'Journey record created successfully.');
     }
 
     /**
@@ -62,17 +63,18 @@ class ExperienceController extends Controller
         $validated = $request->validate([
             'company' => 'required|string|max:255',
             'position' => 'required|string|max:255',
-            'start_date' => 'required|date',
-            'end_date' => 'nullable|date',
+            'start_date' => 'required|string|max:255',
+            'end_date' => 'nullable|string|max:255',
             'duration' => 'nullable|string|max:255',
             'description' => 'required|string',
             'location' => 'nullable|string|max:255',
+            'technologies' => 'nullable|string',
         ]);
 
         $experience->update($validated);
 
         return redirect()->route('admin.experience.index')
-            ->with('success', 'Experience record updated successfully.');
+            ->with('success', 'Journey record updated successfully.');
     }
 
     /**
@@ -83,6 +85,6 @@ class ExperienceController extends Controller
         $experience->delete();
 
         return redirect()->route('admin.experience.index')
-            ->with('success', 'Experience record deleted successfully.');
+            ->with('success', 'Journey record deleted successfully.');
     }
 }

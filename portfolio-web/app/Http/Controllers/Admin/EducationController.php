@@ -32,17 +32,20 @@ class EducationController extends Controller
     {
         $validated = $request->validate([
             'school_name' => 'required|string|max:255',
+            'location' => 'required|string|max:255',
             'degree' => 'required|string|max:255',
             'field_of_study' => 'required|string|max:255',
-            'start_year' => 'required|integer',
-            'end_year' => 'nullable|integer',
-            'description' => 'nullable|string',
+            'start_year' => 'required|string|max:255',
+            'end_year' => 'nullable|string|max:255',
+            'gpa' => 'nullable|string|max:50',
+            'description' => 'required|string',
+            'achievements' => 'nullable|string',
         ]);
 
         Education::create($validated);
 
         return redirect()->route('admin.education.index')
-            ->with('success', 'Education record created successfully.');
+            ->with('success', 'Academic record published successfully.');
     }
 
     /**
@@ -60,17 +63,20 @@ class EducationController extends Controller
     {
         $validated = $request->validate([
             'school_name' => 'required|string|max:255',
+            'location' => 'required|string|max:255',
             'degree' => 'required|string|max:255',
             'field_of_study' => 'required|string|max:255',
-            'start_year' => 'required|integer',
-            'end_year' => 'nullable|integer',
-            'description' => 'nullable|string',
+            'start_year' => 'required|string|max:255',
+            'end_year' => 'nullable|string|max:255',
+            'gpa' => 'nullable|string|max:50',
+            'description' => 'required|string',
+            'achievements' => 'nullable|string',
         ]);
 
         $education->update($validated);
 
         return redirect()->route('admin.education.index')
-            ->with('success', 'Education record updated successfully.');
+            ->with('success', 'Academic record updated successfully.');
     }
 
     /**
@@ -78,9 +84,13 @@ class EducationController extends Controller
      */
     public function destroy(Education $education)
     {
-        $education->delete();
-
-        return redirect()->route('admin.education.index')
-            ->with('success', 'Education record deleted successfully.');
+        try {
+            $education->delete();
+            return redirect()->route('admin.education.index')
+                ->with('success', 'Education record deleted successfully.');
+        } catch (\Exception $e) {
+            return redirect()->route('admin.education.index')
+                ->with('error', 'Error deleting education: ' . $e->getMessage());
+        }
     }
 }

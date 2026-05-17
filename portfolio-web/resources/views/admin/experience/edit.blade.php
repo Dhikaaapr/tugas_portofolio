@@ -3,82 +3,75 @@
 @section('page-title', 'Edit Experience')
 
 @section('content')
-<div class="max-w-2xl mx-auto bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-    <div class="p-6 border-b border-gray-200 flex items-center space-x-4">
-        <a href="{{ route('admin.experience.index') }}" class="text-gray-400 hover:text-gray-600">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+<div class="max-w-4xl mx-auto">
+    <div class="mb-6 flex items-center space-x-4">
+        <a href="{{ route('admin.experience.index') }}" class="w-10 h-10 glass-card flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+            <i class="fas fa-arrow-left"></i>
         </a>
-        <h3 class="text-lg font-bold text-gray-800">Edit Pengalaman Kerja</h3>
+        <h3 class="text-xl font-bold">Update Journey: {{ $experience->company }}</h3>
     </div>
 
-    <form action="{{ route('admin.experience.update', $experience) }}" method="POST" class="p-8 space-y-6">
+    <form action="{{ route('admin.experience.update', $experience) }}" method="POST" class="glass-card p-8 space-y-8">
         @csrf
         @method('PUT')
 
-        <div class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             {{-- Company --}}
-            <div>
-                <label for="company" class="block text-sm font-bold text-gray-700 mb-1">Company Name</label>
+            <div class="col-span-2">
+                <label for="company" class="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2">Company / Project Name</label>
                 <input type="text" name="company" id="company" value="{{ old('company', $experience->company) }}" required
-                       class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
-                @error('company') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                       class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none">
             </div>
 
             {{-- Position --}}
             <div>
-                <label for="position" class="block text-sm font-bold text-gray-700 mb-1">Position</label>
+                <label for="position" class="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2">Role / Position</label>
                 <input type="text" name="position" id="position" value="{{ old('position', $experience->position) }}" required
-                       class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
-                @error('position') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                       class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none">
             </div>
 
-            {{-- Dates --}}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label for="start_date" class="block text-sm font-bold text-gray-700 mb-1">Start Date</label>
-                    <input type="date" name="start_date" id="start_date" value="{{ old('start_date', $experience->start_date ? \Carbon\Carbon::parse($experience->start_date)->format('Y-m-d') : '') }}" required
-                           class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
-                    @error('start_date') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
-                <div>
-                    <label for="end_date" class="block text-sm font-bold text-gray-700 mb-1">End Date (Optional)</label>
-                    <input type="date" name="end_date" id="end_date" value="{{ old('end_date', $experience->end_date ? \Carbon\Carbon::parse($experience->end_date)->format('Y-m-d') : '') }}"
-                           class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
-                    @error('end_date') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
+            {{-- Location --}}
+            <div>
+                <label for="location" class="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2">Location</label>
+                <input type="text" name="location" id="location" value="{{ old('location', $experience->location) }}"
+                       class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none">
             </div>
 
-            {{-- Duration & Location --}}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label for="duration" class="block text-sm font-bold text-gray-700 mb-1">Duration (Optional)</label>
-                    <input type="text" name="duration" id="duration" value="{{ old('duration', $experience->duration) }}"
-                           class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
-                    @error('duration') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
-                <div>
-                    <label for="location" class="block text-sm font-bold text-gray-700 mb-1">Location (Optional)</label>
-                    <input type="text" name="location" id="location" value="{{ old('location', $experience->location) }}"
-                           class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
-                    @error('location') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
+            {{-- Start Date --}}
+            <div>
+                <label for="start_date" class="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2">Start Date</label>
+                <input type="text" name="start_date" id="start_date" value="{{ old('start_date', $experience->start_date) }}" required
+                       class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none">
+            </div>
+
+            {{-- End Date --}}
+            <div>
+                <label for="end_date" class="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2">End Date</label>
+                <input type="text" name="end_date" id="end_date" value="{{ old('end_date', $experience->end_date) }}"
+                       class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none">
+            </div>
+
+            {{-- Technologies --}}
+            <div class="col-span-2">
+                <label for="technologies" class="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2">Technologies</label>
+                <input type="text" name="technologies" id="technologies" value="{{ old('technologies', $experience->technologies) }}"
+                       class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none">
             </div>
 
             {{-- Description --}}
-            <div>
-                <label for="description" class="block text-sm font-bold text-gray-700 mb-1">Description / Responsibilities</label>
-                <textarea name="description" id="description" rows="5" required
-                          class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">{{ old('description', $experience->description) }}</textarea>
-                @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            <div class="col-span-2">
+                <label for="description" class="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2">Key Responsibilities</label>
+                <textarea name="description" id="description" rows="6" required
+                          class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none leading-relaxed">{{ old('description', $experience->description) }}</textarea>
             </div>
         </div>
 
-        <div class="pt-4 flex justify-end space-x-3">
-            <a href="{{ route('admin.experience.index') }}" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 font-bold hover:bg-gray-50 transition-colors">
+        <div class="pt-6 border-t border-white/5 flex items-center justify-end space-x-4">
+            <a href="{{ route('admin.experience.index') }}" class="px-8 py-3 text-sm font-bold text-gray-400 hover:text-white transition-colors">
                 Cancel
             </a>
-            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-2 rounded-lg font-bold shadow-lg transition-colors">
-                Update Experience
+            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-10 py-3 rounded-xl font-bold shadow-lg shadow-indigo-500/20 glow-button transition-all">
+                Update Journey
             </button>
         </div>
     </form>

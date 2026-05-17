@@ -83,9 +83,13 @@ class ProjectController extends Controller
      */
     public function destroy(Project $project)
     {
-        $project->delete();
-
-        return redirect()->route('admin.projects.index')
-            ->with('success', 'Project berhasil dihapus!');
+        try {
+            $project->delete();
+            return redirect()->route('admin.projects.index')
+                ->with('success', 'Project berhasil dihapus!');
+        } catch (\Exception $e) {
+            return redirect()->route('admin.projects.index')
+                ->with('error', 'Error menghapus project: ' . $e->getMessage());
+        }
     }
 }

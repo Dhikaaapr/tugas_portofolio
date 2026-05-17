@@ -10,6 +10,10 @@ use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/dashboard', function () {
+    return redirect()->route('admin.dashboard');
+})->name('dashboard');
+
 /*
 |--------------------------------------------------------------------------
 | Public Routes - Halaman yang bisa diakses semua orang
@@ -46,11 +50,12 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::get('contacts/{contact}', [ContactMessageController::class, 'show'])->name('contacts.show');
     Route::patch('contacts/{contact}/status', [ContactMessageController::class, 'updateStatus'])->name('contacts.update-status');
     Route::delete('contacts/{contact}', [ContactMessageController::class, 'destroy'])->name('contacts.destroy');
+});
+
+Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
-    // CRUD Routes akan ditambahkan di Phase 3 & 4
 });
 
 require __DIR__.'/auth.php';

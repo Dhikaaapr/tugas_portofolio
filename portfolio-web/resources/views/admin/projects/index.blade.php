@@ -3,69 +3,76 @@
 @section('page-title', 'Manage Projects')
 
 @section('content')
-<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-    <div class="p-6 border-b border-gray-200 flex justify-between items-center">
-        <h3 class="text-lg font-bold text-gray-800">Daftar Project</h3>
-        <a href="{{ route('admin.projects.create') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
-            + Tambah Project
-        </a>
+<div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+        <p class="text-sm text-gray-500">Showcasing your best works to the world.</p>
     </div>
+    <a href="{{ route('admin.projects.create') }}" class="inline-flex items-center px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition-all shadow-lg shadow-indigo-500/20 glow-button">
+        <i class="fas fa-plus mr-2"></i> Add New Project
+    </a>
+</div>
 
+<div class="glass-card overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead>
-                <tr class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
-                    <th class="px-6 py-4 font-semibold">Project</th>
-                    <th class="px-6 py-4 font-semibold">Category</th>
-                    <th class="px-6 py-4 font-semibold">Technologies</th>
-                    <th class="px-6 py-4 font-semibold text-right">Actions</th>
+                <tr class="border-b border-white/5 bg-white/5">
+                    <th class="px-6 py-4 text-[10px] uppercase font-black tracking-widest text-gray-500">Project</th>
+                    <th class="px-6 py-4 text-[10px] uppercase font-black tracking-widest text-gray-500">Category</th>
+                    <th class="px-6 py-4 text-[10px] uppercase font-black tracking-widest text-gray-500">Technologies</th>
+                    <th class="px-6 py-4 text-[10px] uppercase font-black tracking-widest text-gray-500 text-right">Actions</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200">
+            <tbody class="divide-y divide-white/5">
                 @forelse($projects as $project)
-                <tr class="hover:bg-gray-50 transition-colors">
+                <tr class="hover:bg-white/5 transition-colors group">
                     <td class="px-6 py-4">
-                        <div class="flex items-center space-x-3">
-                            <img src="{{ $project->image_url }}" alt="{{ $project->title }}" class="w-12 h-12 rounded-lg object-cover bg-gray-100">
-                            <div>
-                                <p class="font-bold text-gray-800">{{ $project->title }}</p>
-                                <p class="text-xs text-gray-500 line-clamp-1">{{ $project->short_description }}</p>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-10 rounded-lg overflow-hidden bg-white/5 border border-white/10 flex-shrink-0">
+                                @if(Str::endsWith($project->image_url, ['.mp4', '.webm', '.ogg']))
+                                    <video src="{{ $project->image_url }}" class="w-full h-full object-cover" muted></video>
+                                @else
+                                    <img src="{{ $project->image_url }}" alt="" class="w-full h-full object-cover">
+                                @endif
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-sm truncate text-white">{{ $project->title }}</h4>
+                                <p class="text-[10px] text-gray-500 truncate mt-1 max-w-[200px]">{{ $project->short_description }}</p>
                             </div>
                         </div>
                     </td>
                     <td class="px-6 py-4">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700 uppercase">
+                        <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 text-[10px] font-bold rounded-full border border-indigo-500/20">
                             {{ $project->category }}
                         </span>
                     </td>
                     <td class="px-6 py-4">
                         <div class="flex flex-wrap gap-1">
                             @foreach(explode(',', $project->technologies) as $tech)
-                                <span class="text-[10px] bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded border border-gray-200 uppercase font-semibold">
-                                    {{ trim($tech) }}
-                                </span>
+                                <span class="text-[9px] text-gray-400 bg-white/5 px-2 py-0.5 rounded border border-white/5">{{ trim($tech) }}</span>
                             @endforeach
                         </div>
                     </td>
                     <td class="px-6 py-4 text-right">
-                        <div class="flex justify-end space-x-2">
-                            <a href="{{ route('admin.projects.edit', $project) }}" class="text-indigo-600 hover:text-indigo-900 p-1 rounded-md hover:bg-indigo-50">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                        <div class="flex items-center justify-end space-x-2">
+                            <a href="{{ route('admin.projects.edit', $project) }}" class="w-9 h-9 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition-all">
+                                <i class="fas fa-edit text-xs"></i>
                             </a>
-                            <form action="{{ route('admin.projects.destroy', $project) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus project ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="text-red-600 hover:text-red-900 p-1 rounded-md hover:bg-red-50">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                </button>
-                            </form>
+                        <form action="{{ route('admin.projects.destroy', $project) }}" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')" class="w-9 h-9 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-lg hover:shadow-red-500/20">
+                                <i class="fas fa-trash text-xs"></i>
+                            </button>
+                        </form>
                         </div>
                     </td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="4" class="px-6 py-10 text-center text-gray-500 italic">
-                        Belum ada project yang ditambahkan.
+                    <td colspan="4" class="px-6 py-12 text-center text-gray-500">
+                        <div class="mb-4 text-4xl opacity-20"><i class="fas fa-folder-open"></i></div>
+                        <p class="text-sm">No projects found. Start by adding one!</p>
                     </td>
                 </tr>
                 @endforelse
@@ -74,3 +81,4 @@
     </div>
 </div>
 @endsection
+

@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Experience extends Model
 {
+    protected $table = 'experience';
+
     protected $fillable = [
         'company',
         'position',
@@ -13,6 +15,7 @@ class Experience extends Model
         'end_date',
         'duration',
         'description',
-        'location'
+        'location',
+        'technologies'
     ];
 }
